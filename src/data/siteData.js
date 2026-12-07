@@ -174,6 +174,24 @@ export const SERVICES = [
   },
 ];
 
+export const CLIENTS = [
+  {
+    name: 'BUiCON',
+    sector: 'Construction & Civil Works',
+    logo: './images/clients/buicon.jpg',
+  },
+  {
+    name: 'Virgin Contractors Limited',
+    sector: 'General Contracting · Est. 1998',
+    logo: './images/clients/vcl.jpg',
+  },
+  {
+    name: 'Six Stars Pharmacy Ltd',
+    sector: 'Commercial & Healthcare Facilities',
+    logo: './images/clients/six-stars-pharmacy.jpg',
+  },
+];
+
 export const SHOWCASE_CARDS = [
   {
     title: 'Technical Works & Drafting',
