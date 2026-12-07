@@ -770,9 +770,56 @@ textarea {
 
 .testimonial-grid {
   display: grid;
-  grid-template-columns: 1.45fr 0.75fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
   gap: 44px;
   align-items: center;
+}
+
+.testimonial-slider-col {
+  min-width: 0;
+}
+
+.testimonial-viewport {
+  overflow: hidden;
+  min-height: 190px;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.testimonial-slide-ltr {
+  animation: slideInFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.testimonial-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.testimonial-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.testimonial-dot.active {
+  width: 26px;
+  background: var(--accent);
 }
 
 .stars {
