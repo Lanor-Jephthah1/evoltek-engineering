@@ -176,8 +176,6 @@ export default function App() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="reveal is-visible">
-              <div className="eyebrow">TECHNICAL WORKS &amp; SITE SUPPORT</div>
-
               <h1 className="display-font hero-title">
                 ENGINEERING
                 <span className="accent">PRECISION &amp; SITE</span>
