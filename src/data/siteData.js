@@ -198,6 +198,51 @@ export const SHOWCASE_CARDS = [
   },
 ];
 
+export const TESTIMONIALS = [
+  {
+    initials: 'PO',
+    roleTitle: 'PROJECT OPERATIONS PARTNER',
+    sector: 'Civil and Commercial Construction Sector',
+    quote:
+      'Having one dependable partner handle our technical drawings, wiring, fabrication, materials, PPE, site labour, and catering kept our crews focused on delivery from day one.',
+  },
+  {
+    initials: 'HS',
+    roleTitle: 'HSE & SAFETY COORDINATOR',
+    sector: 'Industrial Site Operations',
+    quote:
+      'Every batch of helmets, high-visibility vests, welding shields, and safety boots arrived on time and passed our site compliance inspection without a single rejection.',
+  },
+  {
+    initials: 'PM',
+    roleTitle: 'PROCUREMENT & SUPPLY MANAGER',
+    sector: 'Building and Infrastructure Contracting',
+    quote:
+      'Evoltek took the stress out of bulk cement, rebar, and hardware sourcing in Sunyani. Their pricing is transparent and deliveries match our pour schedules.',
+  },
+  {
+    initials: 'EC',
+    roleTitle: 'ELECTRICAL WORKS SUPERVISOR',
+    sector: 'Commercial Building Development',
+    quote:
+      'Their electrical schematic drawings were clear and well-balanced, and the field wiring team executed every panel and conduit run cleanly and safely.',
+  },
+  {
+    initials: 'CW',
+    roleTitle: 'CIVIL WORKS SUPERINTENDENT',
+    sector: 'Structural and Fabrication Projects',
+    quote:
+      'From accurate civil working drawings to heavy structural welding and custom steel gates, their fabrication quality and turnaround speed stood out on site.',
+  },
+  {
+    initials: 'FM',
+    roleTitle: 'FACILITIES & SITE ADMINISTRATOR',
+    sector: 'Workforce Support and Camp Services',
+    quote:
+      'Their labour sourcing gave us reliable tradesmen quickly, and their daily catering and post-construction cleaning kept our site crew energized and our handover spotless.',
+  },
+];
+
 export const FAQS = [
   {
     question: 'Where does Evoltek Engineering operate?',
