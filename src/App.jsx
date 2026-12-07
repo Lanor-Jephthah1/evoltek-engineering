@@ -22,6 +22,7 @@ import {
 import ServiceSelect from './components/ServiceSelect';
 import {
   CAPABILITIES_TICKER,
+  CLIENTS,
   FAQS,
   HERO_STATS,
   NAV_LINKS,
@@ -250,6 +251,41 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        {/* Trusted Clients Section */}
+        <section id="clients" className="clients-section">
+          <div className="container">
+            <div className="clients-header reveal">
+              <div className="eyebrow eyebrow--dark eyebrow--center">
+                OUR CLIENTS
+              </div>
+              <h2 className="display-font clients-heading">
+                TRUSTED BY INDUSTRY PARTNERS
+              </h2>
+            </div>
+
+            <div className="clients-grid">
+              {CLIENTS.map((client, idx) => (
+                <div
+                  key={client.name}
+                  className={`client-card reveal reveal-delay-${idx + 1}`}
+                >
+                  <div className="client-logo-box">
+                    <img
+                      src={client.logo}
+                      alt={client.name}
+                      className="client-logo-img"
+                    />
+                  </div>
+                  <div className="client-meta">
+                    <div className="client-name">{client.name}</div>
+                    <div className="client-sector">{client.sector}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* About Section */}
         <section id="about" className="section-light">
