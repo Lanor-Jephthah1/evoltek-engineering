@@ -1,23 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  Building2,
   CheckCircle2,
   ChevronDown,
-  Compass,
-  Flame,
-  HardHat,
   MapPin,
   Menu,
   MessageCircle,
-  Package,
   Phone,
-  ShoppingBag,
-  Sparkles,
   Star,
-  Users,
   X,
-  Zap,
 } from 'lucide-react';
 import ServiceSelect from './components/ServiceSelect';
 import {
@@ -57,18 +48,6 @@ function useScrollReveal() {
     return () => observer.disconnect();
   }, []);
 }
-
-const SERVICE_ICONS = {
-  'construction-support': Building2,
-  'welding-fabrication': Flame,
-  'electrical-drawing-wiring': Zap,
-  'civil-drawing': Compass,
-  'labour-sourcing': Users,
-  'materials-procurement': Package,
-  'general-trading': ShoppingBag,
-  'ppe-supply': HardHat,
-  'catering-cleaning': Sparkles,
-};
 
 export default function App() {
   useScrollReveal();
@@ -380,30 +359,33 @@ export default function App() {
               </div>
             </div>
 
-            <div className="services-card-grid">
+            <div className="services-matrix">
               {visibleServices.map((service) => {
-                const IconComponent = SERVICE_ICONS[service.id] || Building2;
+                const globalNum =
+                  SERVICES.findIndex((s) => s.id === service.id) + 1;
                 return (
-                  <article key={service.id} className="service-card">
-                    <div className="service-card-top">
-                      <div className="service-card-icon">
-                        <IconComponent size={20} />
-                      </div>
-                      <span className="service-card-cat">
+                  <article key={service.id} className="service-cell">
+                    <div className="service-cell-meta">
+                      <span className="service-cell-num">
+                        {String(globalNum).padStart(2, '0')}
+                      </span>
+                      <span className="service-cell-cat">
                         {service.category}
                       </span>
                     </div>
 
-                    <h3 className="service-card-title">{service.title}</h3>
-                    <p className="service-card-summary">{service.summary}</p>
+                    <h3 className="service-cell-title">{service.title}</h3>
+                    <p className="service-cell-summary">{service.summary}</p>
 
                     <button
                       type="button"
-                      className="service-card-link"
+                      className="service-cell-link"
                       onClick={() => handleSelectServiceForQuote(service.title)}
                     >
                       <span>Request Quote</span>
-                      <ArrowRight size={14} />
+                      <span className="service-cell-arrow">
+                        <ArrowRight size={13} />
+                      </span>
                     </button>
                   </article>
                 );
