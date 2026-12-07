@@ -29,6 +29,7 @@ import {
   SERVICES,
   SHOWCASE_CARDS,
   SITE_CONFIG,
+  TESTIMONIALS,
 } from './data/siteData';
 
 function useScrollReveal() {
@@ -74,7 +75,17 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All Divisions');
   const [activeFaqIdx, setActiveFaqIdx] = useState(0);
+  const [activeQuoteIdx, setActiveQuoteIdx] = useState(0);
+  const [quotePaused, setQuotePaused] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (quotePaused) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveQuoteIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [quotePaused]);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -396,29 +407,62 @@ export default function App() {
         </section>
 
         {/* Commitment & Metric Band */}
-        <section className="testimonial-band">
+        <section
+          className="testimonial-band"
+          onMouseEnter={() => setQuotePaused(true)}
+          onMouseLeave={() => setQuotePaused(false)}
+        >
           <div className="container testimonial-grid reveal">
-            <div>
+            <div className="testimonial-slider-col">
               <div className="eyebrow">OPERATIONAL RELIABILITY</div>
               <div className="stars" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((n) => (
                   <Star key={n} size={16} fill="currentColor" />
                 ))}
               </div>
-              <blockquote className="testimonial-quote">
-                &ldquo;Having one dependable partner handle our technical
-                drawings, wiring, fabrication, materials, PPE, site labour, and
-                catering kept our crews focused on delivery from day
-                one.&rdquo;
-              </blockquote>
-              <div className="testimonial-author">
-                <div className="author-badge">EE</div>
-                <div>
-                  <div className="author-name">PROJECT OPERATIONS PARTNER</div>
-                  <div className="author-role">
-                    Civil and Commercial Construction Sector
+
+              <div className="testimonial-viewport">
+                <div
+                  key={activeQuoteIdx}
+                  className="testimonial-slide-ltr"
+                >
+                  <blockquote className="testimonial-quote">
+                    &ldquo;{TESTIMONIALS[activeQuoteIdx].quote}&rdquo;
+                  </blockquote>
+                  <div className="testimonial-author">
+                    <div className="author-badge">
+                      {TESTIMONIALS[activeQuoteIdx].initials}
+                    </div>
+                    <div>
+                      <div className="author-name">
+                        {TESTIMONIALS[activeQuoteIdx].roleTitle}
+                      </div>
+                      <div className="author-role">
+                        {TESTIMONIALS[activeQuoteIdx].sector}
+                      </div>
+                    </div>
                   </div>
                 </div>
+              </div>
+
+              <div
+                className="testimonial-dots"
+                role="tablist"
+                aria-label="Client testimonials"
+              >
+                {TESTIMONIALS.map((item, idx) => (
+                  <button
+                    key={item.roleTitle}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeQuoteIdx}
+                    aria-label={`View quote from ${item.roleTitle}`}
+                    className={`testimonial-dot ${
+                      idx === activeQuoteIdx ? 'active' : ''
+                    }`}
+                    onClick={() => setActiveQuoteIdx(idx)}
+                  />
+                ))}
               </div>
             </div>
 
