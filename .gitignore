@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vercel
+1.webp
+1a.webp
+2.webp
+evoltek logo.jpeg
