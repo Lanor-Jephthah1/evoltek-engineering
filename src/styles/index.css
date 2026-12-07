@@ -29,6 +29,9 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -38,7 +41,16 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 img {
@@ -295,7 +307,7 @@ textarea {
 .hero {
   background: var(--bg-dark);
   color: var(--white);
-  padding: 64px 0 74px;
+  padding: 28px 0 68px;
 }
 
 .hero-grid {
@@ -978,9 +990,14 @@ textarea {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 28px;
   align-items: stretch;
+}
+
+.contact-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact-form-card {
@@ -989,6 +1006,8 @@ textarea {
   border-radius: var(--radius-lg);
   padding: 34px;
   box-shadow: 0 14px 36px rgba(20, 25, 31, 0.05);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact-card-title {
@@ -1001,7 +1020,7 @@ textarea {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -1009,6 +1028,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .form-field.full {
@@ -1026,11 +1046,13 @@ textarea {
 .form-field input,
 .form-field textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   background: #f8f8f6;
   border: 1px solid rgba(20, 25, 31, 0.13);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-dark);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -1047,10 +1069,14 @@ textarea {
 .custom-select {
   position: relative;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .custom-select-trigger {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1060,7 +1086,7 @@ textarea {
   background: #f8f8f6;
   border: 1px solid rgba(20, 25, 31, 0.13);
   color: var(--text-dark);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -1399,7 +1425,7 @@ textarea {
   .testimonial-grid,
   .faq-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -1424,6 +1450,14 @@ textarea {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 18px 0 54px;
+  }
+
   .nav-links,
   .header-cta {
     display: none;
@@ -1435,14 +1469,22 @@ textarea {
 
   .section-light,
   .section-dark {
-    padding: 68px 0;
+    padding: 60px 0;
+  }
+
+  .contact-section {
+    padding: 8px 0 72px;
+  }
+
+  .contact-form-card {
+    padding: 22px 18px;
   }
 
   .mission-grid,
   .form-grid,
   .contact-mini-grid,
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-stats-dock {
