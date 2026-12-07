@@ -1,14 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  Building2,
   CheckCircle2,
   ChevronDown,
+  Compass,
+  Flame,
+  HardHat,
   MapPin,
   Menu,
   MessageCircle,
+  Package,
   Phone,
+  ShoppingBag,
+  Sparkles,
   Star,
+  Users,
   X,
+  Zap,
 } from 'lucide-react';
 import ServiceSelect from './components/ServiceSelect';
 import {
@@ -47,12 +56,23 @@ function useScrollReveal() {
   }, []);
 }
 
+const SERVICE_ICONS = {
+  'construction-support': Building2,
+  'welding-fabrication': Flame,
+  'electrical-drawing-wiring': Zap,
+  'civil-drawing': Compass,
+  'labour-sourcing': Users,
+  'materials-procurement': Package,
+  'general-trading': ShoppingBag,
+  'ppe-supply': HardHat,
+  'catering-cleaning': Sparkles,
+};
+
 export default function App() {
   useScrollReveal();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All Divisions');
-  const [activeServiceId, setActiveServiceId] = useState(SERVICES[0].id);
   const [activeFaqIdx, setActiveFaqIdx] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -69,22 +89,11 @@ export default function App() {
       ? SERVICES
       : SERVICES.filter((s) => s.category === selectedCategory);
 
-  const activeService =
-    visibleServices.find((s) => s.id === activeServiceId) ||
-    visibleServices[0] ||
-    SERVICES[0];
-
-  const activeGlobalIndex =
-    SERVICES.findIndex((s) => s.id === activeService.id) + 1;
-
-  function handleCategoryChange(category) {
-    setSelectedCategory(category);
-    const nextList =
-      category === 'All Divisions'
-        ? SERVICES
-        : SERVICES.filter((s) => s.category === category);
-    if (nextList.length > 0 && !nextList.some((s) => s.id === activeServiceId)) {
-      setActiveServiceId(nextList[0].id);
+  function handleSelectServiceForQuote(serviceTitle) {
+    setFormData((prev) => ({ ...prev, service: serviceTitle }));
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -316,7 +325,7 @@ export default function App() {
                     className={`filter-pill ${
                       selectedCategory === category ? 'active' : ''
                     }`}
-                    onClick={() => handleCategoryChange(category)}
+                    onClick={() => setSelectedCategory(category)}
                   >
                     {category}
                   </button>
@@ -324,67 +333,34 @@ export default function App() {
               </div>
             </div>
 
-            <div className="services-grid">
-              <div className="dark-accordion reveal">
-                {visibleServices.map((service) => {
-                  const isOpen = service.id === activeService.id;
-                  const globalNum =
-                    SERVICES.findIndex((s) => s.id === service.id) + 1;
-                  return (
-                    <div
-                      key={service.id}
-                      className={`dark-acc-item ${isOpen ? 'active' : ''}`}
-                    >
-                      <button
-                        type="button"
-                        className="dark-acc-trigger"
-                        aria-expanded={isOpen}
-                        onClick={() => setActiveServiceId(service.id)}
-                      >
-                        <span className="dark-acc-title-wrap">
-                          <span className="dark-acc-index">0{globalNum}</span>
-                          <span className="dark-acc-title">{service.title}</span>
-                        </span>
-                        <ChevronDown size={18} className="dark-acc-icon" />
-                      </button>
-
-                      <div className={`acc-collapse ${isOpen ? 'open' : ''}`}>
-                        <div className="acc-collapse-inner">
-                          <div className="dark-acc-body">
-                            <p>{service.summary}</p>
-                            <ul className="dark-acc-list">
-                              {service.highlights.map((item) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
+            <div className="services-card-grid">
+              {visibleServices.map((service) => {
+                const IconComponent = SERVICE_ICONS[service.id] || Building2;
+                return (
+                  <article key={service.id} className="service-card">
+                    <div className="service-card-top">
+                      <div className="service-card-icon">
+                        <IconComponent size={20} />
                       </div>
+                      <span className="service-card-cat">
+                        {service.category}
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
 
-              <div className="services-image-col reveal reveal-delay-1">
-                <div className="services-image-inner">
-                  <img
-                    key={activeService.image}
-                    src={activeService.image}
-                    alt={activeService.title}
-                  />
-                  <div className="services-image-badge">
-                    <div className="services-image-badge-eyebrow">
-                      DIVISION 0{activeGlobalIndex} OF 0{SERVICES.length}
-                    </div>
-                    <div className="services-image-badge-title">
-                      {activeService.title}
-                    </div>
-                    <div className="services-image-badge-cat">
-                      {activeService.category}
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    <h3 className="service-card-title">{service.title}</h3>
+                    <p className="service-card-summary">{service.summary}</p>
+
+                    <button
+                      type="button"
+                      className="service-card-link"
+                      onClick={() => handleSelectServiceForQuote(service.title)}
+                    >
+                      <span>Request Quote</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -717,10 +693,7 @@ export default function App() {
                   <li key={s.id}>
                     <a
                       href="#services"
-                      onClick={() => {
-                        setSelectedCategory('All Divisions');
-                        setActiveServiceId(s.id);
-                      }}
+                      onClick={() => setSelectedCategory('All Divisions')}
                     >
                       {s.shortTitle}
                     </a>
